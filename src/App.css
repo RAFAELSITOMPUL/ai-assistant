@@ -1,0 +1,278 @@
+/* App.css - Styles khusus untuk komponen App */
+
+.app {
+  display: flex;
+  height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Sidebar Container */
+.app .sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, #1e1e2e 0%, #2d2d44 100%);
+  border-right: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Main Content Container */
+.app .main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* App Level Animations */
+.app-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.app-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 300ms ease-in-out;
+}
+
+.app-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.app-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 300ms ease-in-out;
+}
+
+/* Content Transition */
+.content-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading State untuk App */
+.app-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.app-loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(102, 126, 234, 0.1);
+  border-left: 4px solid #667eea;
+  border-radius: 50%;
+  animation: appSpinner 1s linear infinite;
+}
+
+@keyframes appSpinner {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error State untuk App */
+.app-error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  text-align: center;
+  padding: 40px;
+}
+
+.app-error-icon {
+  color: #ef4444;
+  margin-bottom: 20px;
+}
+
+.app-error h2 {
+  color: #ffffff;
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.app-error p {
+  color: #888;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.app-error-retry {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.app-error-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* Responsive Design untuk App Container */
+@media (max-width: 1024px) {
+  .app {
+    max-width: 100%;
+  }
+  
+  .app .sidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+    height: 100vh;
+  }
+  
+  .app .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  
+  .app .main-content {
+    flex: 1;
+    height: calc(100vh - 200px);
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .app .sidebar {
+    max-height: 150px;
+  }
+  
+  .app .main-content {
+    height: calc(100vh - 150px);
+  }
+}
+
+/* Theme Variants */
+.app.theme-dark {
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+}
+
+.app.theme-light {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: #1a202c;
+}
+
+.app.theme-light .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  border-right-color: #e2e8f0;
+}
+
+.app.theme-light .main-content {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+/* Focus Management */
+.app:focus-within {
+  outline: none;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .app {
+    background: #000000;
+    border: 2px solid #ffffff;
+  }
+  
+  .app .sidebar {
+    background: #000000;
+    border-right: 2px solid #ffffff;
+  }
+  
+  .app .main-content {
+    background: #000000;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .app,
+  .app * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app {
+    background: white !important;
+    color: black !important;
+    height: auto;
+    max-width: none;
+  }
+  
+  .app .sidebar {
+    display: none;
+  }
+  
+  .app .main-content {
+    width: 100%;
+    background: white !important;
+  }
+}
+
+/* App Container Grid Alternative untuk Layout Kompleks */
+.app.grid-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: 1fr;
+  height: 100vh;
+  gap: 0;
+}
+
+.app.grid-layout .sidebar {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.app.grid-layout .main-content {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+@media (max-width: 768px) {
+  .app.grid-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  
+  .app.grid-layout .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  
+  .app.grid-layout .main-content {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
